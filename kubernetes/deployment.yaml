@@ -42,3 +42,17 @@ spec:
           periodSeconds: 5
       imagePullSecrets:
       - name: github-container-registry
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tic-tac-toe
+  labels:
+    app: tic-tac-toe
+spec:
+  type: ClusterIP
+  selector:
+    app: tic-tac-toe
+  ports:
+  - port: 80
+    targetPort: 80
